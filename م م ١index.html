@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>🎮 لعبة التخمين</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body {
+      font-family: Arial;
+      background: #f2f2f2;
+      text-align: center;
+      padding: 30px;
+    }
+    input, button {
+      padding: 10px;
+      font-size: 16px;
+      margin: 5px;
+    }
+    #result {
+      font-size: 18px;
+      margin-top: 15px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🎯 لعبة تخمين الرقم</h1>
+  <p>خمّن رقمًا من 1 إلى 50</p>
+
+  <input type="number" id="guess" placeholder="اكتب رقمك">
+  <button onclick="check()">تحقق</button>
+
+  <div id="result"></div>
+
+  <!-- Firebase -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+    import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-analytics.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAalhjH8Xa2bfgkilxODM7xW5oTFVni52o",
+      authDomain: "moqa-1b9d1.firebaseapp.com",
+      projectId: "moqa-1b9d1",
+      storageBucket: "moqa-1b9d1.firebasestorage.app",
+      messagingSenderId: "290830641520",
+      appId: "1:290830641520:web:e38d03c59fec6fce4f87b5",
+      measurementId: "G-GLRMWWV2L3"
+    };
+
+    initializeApp(firebaseConfig);
+    getAnalytics();
+
+    // لعبة التخمين
+    const secret = Math.floor(Math.random() * 50) + 1;
+    let tries = 0;
+
+    window.check = function () {
+      const g = Number(document.getElementById("guess").value);
+      tries++;
+
+      if (!g) {
+        result.innerText = "❌ أدخل رقمًا صحيحًا";
+        return;
+      }
+
+      if (g < secret) {
+        result.innerText = "⬆️ الرقم أكبر";
+      } else if (g > secret) {
+        result.innerText = "⬇️ الرقم أصغر";
+      } else {
+        result.innerText = `🎉 أحسنت! الرقم ${secret} بعد ${tries} محاولات`;
+      }
+    }
+  </script>
+
+</body>
+</html>
